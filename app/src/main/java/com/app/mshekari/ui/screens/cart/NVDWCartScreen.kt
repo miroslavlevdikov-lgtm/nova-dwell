@@ -304,7 +304,7 @@ fun CartScreen(viewModel: NVDWCartViewModel = koinViewModel(), onNavigateHome: (
 
                         Spacer(Modifier.height(24.dp))
                         Text(
-                            text = "YOUR CART IS EMPTY",
+                            text = "BASKET IS CLEAR",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 2.sp,
@@ -312,7 +312,7 @@ fun CartScreen(viewModel: NVDWCartViewModel = koinViewModel(), onNavigateHome: (
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "Add items to get started",
+                            text = "Browse our range to begin",
                             fontSize = 12.sp,
                             color = TextSecondary.copy(alpha = 0.6f),
                             textAlign = TextAlign.Center
@@ -461,7 +461,7 @@ fun CartScreen(viewModel: NVDWCartViewModel = koinViewModel(), onNavigateHome: (
                                 )
                             }
                             Text(
-                                text = "CONFIRM RESERVATION",
+                                text = "RESERVE NOW",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = 2.sp,
@@ -753,7 +753,7 @@ fun WarmOrderConfirmationDialog(orderNumber: String, onDismiss: () -> Unit) {
                 Spacer(Modifier.height(20.dp))
 
                 Text(
-                    text = "RESERVATION CONFIRMED",
+                    text = "BOOKING CONFIRMED",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 2.sp,
@@ -814,7 +814,7 @@ fun WarmOrderConfirmationDialog(orderNumber: String, onDismiss: () -> Unit) {
                         .padding(12.dp)
                 ) {
                     Text(
-                        text = "Your selected appliances have been reserved. They will be waiting for you in the store for the next 24 hours.",
+                        text = "Items reserved successfully. Collect in store within 48 hours or request home delivery.",
                         fontSize = 12.sp,
                         color = TextSecondary,
                         lineHeight = 18.sp,
@@ -847,7 +847,7 @@ fun WarmOrderConfirmationDialog(orderNumber: String, onDismiss: () -> Unit) {
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "EXCELLENT",
+                        text = "PERFECT, THANKS",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = 3.sp,

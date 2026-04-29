@@ -153,16 +153,16 @@ fun HomeScreen(viewModel: NVDWHomeViewModel = koinViewModel(), onArticleClick: (
             ) {
                 Column {
                     Text(
-                        text = "FEATURED",
+                        text = "INSPIRED",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = 3.sp,
                         color = PrimaryGreen
                     )
                     Text(
-                        text = "Articles & Tips",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Black,
+                        text = "Home Insights",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         color = TextPrimary
                     )
                 }
@@ -189,12 +189,12 @@ fun HomeScreen(viewModel: NVDWHomeViewModel = koinViewModel(), onArticleClick: (
 
             Spacer(Modifier.height(16.dp))
 
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                itemsIndexed(articles) { index, article ->
-                    WarmArticleItem(
+                articles.forEachIndexed { index, article ->
+                    NVDWArticleCard(
                         article = article,
                         index = index,
                         isVisible = startAnimation,
@@ -295,11 +295,11 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "MSHEKARI",
+                text = "NOVADWELL",
                 color = Color.White,
-                fontSize = 30.sp,
+                fontSize = 27.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 4.sp
+                letterSpacing = 3.sp
             )
             Spacer(Modifier.height(8.dp))
             Box(
@@ -310,7 +310,7 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Discover modern living.",
+                text = "Live better. Dwell smarter.",
                 color = Color.White.copy(alpha = 0.75f),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Normal
@@ -449,5 +449,114 @@ fun WarmArticleItem(
                 .clip(CircleShape)
                 .background(PrimaryGreen.copy(alpha = 0.55f))
         )
+    }
+}
+@Composable
+fun NVDWArticleCard(
+    article: ArticleCard,
+    index: Int,
+    isVisible: Boolean,
+    onClick: () -> Unit
+) {
+    var isPressed by remember { mutableStateOf(false) }
+    val alpha by animateFloatAsState(
+        targetValue = if (isVisible) 1f else 0f,
+        animationSpec = tween(600, delayMillis = 180 + index * 90),
+        label = "aia$index"
+    )
+    val scale by animateFloatAsState(
+        targetValue = when { !isVisible -> 0.90f; isPressed -> 0.97f; else -> 1f },
+        animationSpec = spring(Spring.DampingRatioMediumBouncy),
+        label = "ais$index"
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .scale(scale)
+            .graphicsLayer { this.alpha = alpha }
+            .clip(RoundedCornerShape(16.dp))
+            .background(DarkSurface)
+            .border(1.dp, PrimaryGreen.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onPress = { isPressed = true; tryAwaitRelease(); isPressed = false },
+                    onTap = { onClick() }
+                )
+            }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(PrimaryGreen.copy(alpha = 0.55f), OrangeDim.copy(alpha = 0.25f), Color.Transparent)
+                    )
+                )
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(80.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, PrimaryGreen.copy(alpha = 0.12f), RoundedCornerShape(12.dp))
+            ) {
+                AsyncImage(
+                    model = article.imageUrl,
+                    contentDescription = article.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = article.title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary,
+                    maxLines = 2
+                )
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    text = article.description,
+                    fontSize = 11.sp,
+                    color = TextSecondary.copy(alpha = 0.8f),
+                    maxLines = 2,
+                    lineHeight = 16.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WarmTagStrip(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        val tags = listOf("ECO LIVING", "QUALITY", "CURATED")
+        tags.forEachIndexed { i, tag ->
+            if (i > 0) {
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 8.dp)
+                        .width(1.dp)
+                        .height(10.dp)
+                        .background(TextSecondary.copy(alpha = 0.25f))
+                )
+            }
+            Text(
+                text = tag,
+                fontSize = 7.sp,
+                letterSpacing = 2.sp,
+                fontWeight = FontWeight.Medium,
+                color = TextSecondary.copy(alpha = 0.45f)
+            )
+        }
     }
 }

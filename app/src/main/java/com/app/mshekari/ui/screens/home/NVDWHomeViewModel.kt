@@ -26,21 +26,27 @@ class NVDWHomeViewModel : ViewModel() {
             listOf(
                 ArticleCard(
                     1,
-                    "Top 10 Energy Efficient Appliances",
-                    "Learn how to lower your electricity bill with modern tech.",
-                    "https://www.stelrad.com/wp-content/uploads/2024/08/shutterstock_2473408983-2.jpg"
+                    "Biophilic Design: Greenery Indoors",
+                    "Discover how plants and natural materials are reshaping modern home interiors.",
+                    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800"
                 ),
                 ArticleCard(
                     2,
-                    "Creating a Smart Kitchen",
-                    "Integrate IoT devices for a seamless cooking experience.",
-                    "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800"
+                    "Outdoor Kitchens Are Having a Moment",
+                    "From pizza ovens to alfresco fridges, outdoor cooking is the upgrade worth making.",
+                    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=800"
                 ),
                 ArticleCard(
                     3,
-                    "Appliance Maintenance 101",
-                    "Extend the life of your household items with these tips.",
-                    "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800"
+                    "The Quiet Home: Noise-Reducing Tech",
+                    "How modern appliances with brushless motors and insulated drums are making homes calmer.",
+                    "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800"
+                ),
+                ArticleCard(
+                    4,
+                    "Water Efficiency at Home",
+                    "Smart dishwashers, eco-washers, and pressure washers that save hundreds of litres yearly.",
+                    "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&q=80&w=800"
                 )
             )
         _articles.value = dummyData

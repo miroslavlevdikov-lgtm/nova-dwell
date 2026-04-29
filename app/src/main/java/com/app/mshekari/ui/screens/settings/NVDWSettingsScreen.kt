@@ -51,7 +51,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.sp
-import com.app.mshekari.ui.screens.catalog.WarmSectionLabel
+import com.app.mshekari.ui.screens.catalog.NVDWSectionLabel
 import com.app.mshekari.ui.screens.home.WarmTagStrip
 import com.app.mshekari.ui.screens.splash.WarmParticles
 import com.app.mshekari.ui.theme.LightGreen
@@ -255,7 +255,7 @@ fun SettingsScreen() {
             }
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
 
-                WarmSectionLabel(title = "ABOUT", isVisible = startAnimation, delay = 200)
+                NVDWSectionLabel(title = "ABOUT", isVisible = startAnimation, delay = 200)
                 Spacer(Modifier.height(10.dp))
 
                 WarmSettingsInfoCard(
@@ -281,10 +281,10 @@ fun SettingsScreen() {
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "MSHEKARI",
+                                text = "NovaDwell",
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.Black,
-                                letterSpacing = 2.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                letterSpacing = 1.sp,
                                 color = TextPrimary
                             )
                             Text(
@@ -305,29 +305,12 @@ fun SettingsScreen() {
                     Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "Modern Home Appliances for a better living. We bring technology and efficiency to your doorstep.",
+                        text = "Eco-smart home goods for people who care about quality and the environment. Dwell better.",
                         fontSize = 13.sp,
                         color = TextSecondary.copy(alpha = 0.85f),
                         lineHeight = 20.sp
                     )
                 }
-
-                Spacer(Modifier.height(24.dp))
-
-                WarmSectionLabel(title = "SUPPORT", isVisible = startAnimation, delay = 320)
-                Spacer(Modifier.height(10.dp))
-
-                WarmSettingsLinkRow(
-                    label = "Contact Support",
-                    sublabel = "mshekari.uk",
-                    icon = Icons.Default.Info,
-                    index = 1,
-                    isVisible = startAnimation,
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://mshekari.uk"))
-                        context.startActivity(intent)
-                    }
-                )
 
                 Spacer(Modifier.height(32.dp))
                 WarmTagStrip(modifier = Modifier.fillMaxWidth())

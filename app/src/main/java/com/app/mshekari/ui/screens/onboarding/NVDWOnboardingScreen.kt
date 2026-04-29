@@ -18,9 +18,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Eco
+import androidx.compose.material.icons.outlined.HomeWork
+import androidx.compose.material.icons.outlined.LocalFlorist
+import androidx.compose.material.icons.outlined.Yard
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -79,19 +80,24 @@ data class OnboardingPage(val title: String, val description: String, val icon: 
 fun OnboardingScreen(onFinish: () -> Unit, viewModel: NVDWOnboardingViewModel = koinViewModel()) {
     val pages = listOf(
         OnboardingPage(
-            title = "Modern Home Appliances",
-            description = "Discover the latest and most advanced appliances to elevate your living space.",
-            icon = androidx.compose.material.icons.Icons.Default.Search
+            title = "Welcome to NovaDwell",
+            description = "A curated home goods store built for people who value quality, sustainability, and style.",
+            icon = Icons.Outlined.HomeWork
         ),
         OnboardingPage(
-            title = "Smart Household Tech",
-            description = "Control everything from the comfort of your palm with seamless integration.",
-            icon = androidx.compose.material.icons.Icons.Default.Build
+            title = "Eco-Smart Selection",
+            description = "Every product passes our eco-certification check — energy rated, durably built, ethically sourced.",
+            icon = Icons.Outlined.Eco
         ),
         OnboardingPage(
-            title = "Energy Efficiency Tips",
-            description = "Save power and protect the environment with our top-rated eco-friendly devices.",
-            icon = androidx.compose.material.icons.Icons.Default.Info
+            title = "Garden & Outdoor Life",
+            description = "From lawn mowers to irrigation kits — bring NovaDwell quality outside your four walls.",
+            icon = Icons.Outlined.Yard
+        ),
+        OnboardingPage(
+            title = "Reserve in Seconds",
+            description = "Browse, add to cart, and place your reservation with a single tap. We'll handle the rest.",
+            icon = Icons.Outlined.LocalFlorist
         )
     )
 
